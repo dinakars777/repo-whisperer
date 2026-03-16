@@ -1,0 +1,37 @@
+{
+  "name": "@dinakars777/repo-whisperer",
+  "version": "1.0.0",
+  "description": "Auto-generate flawless AI context instructions by analyzing your repository DNA.",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "repo-whisperer": "dist/index.js",
+    "whisper": "dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup src/index.ts --format esm --clean"
+  },
+  "keywords": [
+    "ai",
+    "cursor",
+    "copilot",
+    "rules",
+    "context",
+    "analyzer"
+  ],
+  "author": "Dinakar Sarbada",
+  "license": "MIT",
+  "dependencies": {
+    "@clack/prompts": "^0.7.0",
+    "commander": "^11.1.0",
+    "glob": "^10.3.10",
+    "openai": "^4.20.0",
+    "picocolors": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.2"
+  }
+}
