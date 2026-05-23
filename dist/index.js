@@ -115,14 +115,14 @@ async function main() {
       message: "\u{1F511} No OPENAI_API_KEY found. Enter it strictly for this session (it will not be saved):",
       placeholder: "sk-...",
       validate(value) {
-        if (value.length === 0) return "API key is required to generate rules.";
+        if (!value?.trim()) return "API key is required to generate rules.";
       }
     });
     if (isCancel(keyInput)) {
       outro("Aborted.");
       process.exit(1);
     }
-    apiKey = keyInput;
+    apiKey = keyInput.trim();
   }
   const s = spinner();
   s.start("\u{1F9EC} Analyzing repository DNA (Dependencies, TSConfig, File Structure)...");
