@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { globSync } from 'glob';
 
 export interface RepoDNA {
   frameworks: string[];

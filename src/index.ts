@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { intro, outro, spinner, select, text, confirm, isCancel } from '@clack/prompts';
+import { intro, outro, spinner, text, confirm, isCancel } from '@clack/prompts';
 import { Command } from 'commander';
 import pc from 'picocolors';
 import fs from 'fs';
@@ -29,7 +29,7 @@ async function main() {
       message: '🔑 No OPENAI_API_KEY found. Enter it strictly for this session (it will not be saved):',
       placeholder: 'sk-...',
       validate(value) {
-        if (value.length === 0) return 'API key is required to generate rules.';
+        if (!value?.trim()) return 'API key is required to generate rules.';
       }
     });
 
@@ -37,7 +37,7 @@ async function main() {
       outro('Aborted.');
       process.exit(1);
     }
-    apiKey = keyInput as string;
+    apiKey = (keyInput as string).trim();
   }
 
   const s = spinner();
